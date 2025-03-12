@@ -5,7 +5,7 @@ These two R scripts process respectively the well_summary and larvae_summary fil
 Run with:
 
 ```
-Ilastik_hit_detection_larvae.R --data.file </path/to/data/root/dir> --output_dir="." --correlation.threshold=0.7
+Ilastik_hit_detection_larvae.R --data.file </path/to/data/root/dir> --output_dir "." --correlation.threshold 0.7
 
 ```
 
