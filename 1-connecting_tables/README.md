@@ -5,7 +5,7 @@ This R script goes through all plates in the Analysis directory, reads each trac
 Run with:
 
 ```
-Rscript connect_script.R --screen_dir </path/to/data/root/dir> --start_thresh=10 --frame_dist=2 --dist=50 --discard_thr=25
+Rscript connect_script.R --screen_dir </path/to/data/root/dir> --start_thresh 10 --frame_dist 2 --dist=50 --discard_thr 25
 ```
 `screen_dir` is the directory of the screen.
 `start_thresh` tells the script at which frame to estimate the real number of larvae. This is necessary because at frame 1, they are usually piled up in the center of the plate and need a few seconds to disentagle. 
