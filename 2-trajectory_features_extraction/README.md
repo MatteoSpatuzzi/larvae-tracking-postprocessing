@@ -5,7 +5,7 @@ This R script goes through all plates in the Analysis directory, reads the track
 Run with:
 
 ```
-Rscript compute_trajectory_features.R --screen_dir </path/to/data/root/dir> --lethality_data=FALSE --connected=FALSE
+Rscript compute_trajectory_features.R --screen_dir </path/to/data/root/dir> --lethality_data FALSE --connected FALSE
 ```
 `lethality_data` tells the script whether values for count_start and count_end have been provided.
 `connected` tells the script whether to use "connected" tracking tables.
