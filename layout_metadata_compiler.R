@@ -1,3 +1,7 @@
+# This script is a convenience in case the layout metadata csv has not been produced yet at this point. It is run with only 1 argument, the screen's directory, and it generates the layout_metadata.csv file for the screen with empty columns for all but the plate and well names. 
+
+# Rscript layout_metadata_compiler.R --screen_dir "/Screens/Fungicide_screen"
+
 library(stringr)
 
 source("../utility_functions/command_pipeline.R")
