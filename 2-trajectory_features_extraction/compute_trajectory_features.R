@@ -14,6 +14,10 @@ screen.dir <- get_arg_value("--screen_dir", NA) # string, path to screen directo
 lethality.data.bool <- get_arg_value("--lethality_data", FALSE) # boolean, if TRUE, count_start and count_end must be provided in layout_metadata.csv
 connected <- get_arg_value("--connected", TRUE) # boolean, indicates whether to use normal or "connected" tracking tables.
 
+if(!dir.exists(screen.dir)) stop("Error: --screen_dir must be an valid directory")
+if(lethality.data.bool == TRUE | lethality.data.bool == FALSE) stop("Error: --lethality_data must be TRUE or FALSE")
+if(connected == TRUE | connected == FALSE) stop("Error: --connected must be TRUE or FALSE")
+
 # Print parsed arguments (for debugging or confirmation)
 
 cat("Arguments parsed:\n")

@@ -7,6 +7,10 @@ data.file <- get_arg_value("--input_file", FALSE)
 data.out.dir <- get_arg_value("--output_dir", ".") # the output file is set in the current directory unless specified otherwise 
 corr.thresh <- get_arg_value("--correlation.threshold", 0.6) # threshold for correlation between features
 
+if(!file.exists(screen.dir)) stop("Error: --input_file must be an valid file")
+if(!dir.exists(data.out.dir)) stop("Error: --output_dir must be an valid file")
+if( corr.thresh > 1 | corr.thresh <= 0) stop("Error: ----correlation.threshold can't be higher than 1 or below 0")
+
 # Print parsed arguments (for debugging or confirmation)
 
 cat("Arguments parsed:\n")
