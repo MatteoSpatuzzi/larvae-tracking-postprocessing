@@ -37,7 +37,7 @@ Output of the preprocessing.nf and ilastik.nf workflows should be under a `Prepr
     - `*--sum.tif`
     - `*--well.tif`
 
-  ### Preprocessing Data
+  ### Analysis Data
 
  2. output of ilastik tracking:
     - `*--pc.h5`: pixel classification result in hdf5 - needed as an input for tracking.
