@@ -15,8 +15,8 @@ lethality.data.bool <- get_arg_value("--lethality_data", FALSE) # boolean, if TR
 connected <- get_arg_value("--connected", TRUE) # boolean, indicates whether to use normal or "connected" tracking tables.
 
 if(!dir.exists(screen.dir)) stop("Error: --screen_dir must be an valid directory")
-if(lethality.data.bool == TRUE | lethality.data.bool == FALSE) stop("Error: --lethality_data must be TRUE or FALSE")
-if(connected == TRUE | connected == FALSE) stop("Error: --connected must be TRUE or FALSE")
+if(lethality.data.bool != TRUE & lethality.data.bool != FALSE) stop("Error: --lethality_data must be TRUE or FALSE")
+if(connected != TRUE & connected != FALSE) stop("Error: --connected must be TRUE or FALSE")
 
 # Print parsed arguments (for debugging or confirmation)
 
