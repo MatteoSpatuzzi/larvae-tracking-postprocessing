@@ -34,6 +34,7 @@ tr.feature.names <- c("displacement",
 # Read trajectory data file
 
 larva.data <- read.csv(data.file, sep = "\t")
+larva.data <- larva.data %>% filter(!is.na(dist.travelled))
 
 # Remove highly correlating features
 

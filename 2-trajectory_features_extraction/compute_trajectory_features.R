@@ -6,7 +6,7 @@ library(geometry)
 library(proxy)
 library(doParallel)
 
-source("../utility_functions/command_pipeline.R")
+source("utility_functions/command_pipeline.R")
 
 # Parse optional arguments with defaults
 
@@ -28,7 +28,7 @@ data.in.dir <- file.path(screen.dir, "Analysis")
 data.out.dir <- file.path(screen.dir, "Results")
 
 layout.metadata.path <- file.path(screen.dir, "layout_metadata.csv") # Layout metadata path
-layout.metadata.data <- read.csv(layout.metadata.path, sep = ";")
+layout.metadata.data <- read.csv(layout.metadata.path, sep = ",", row.names = NULL)
 layout.metadata.data <- layout.metadata.data[order(layout.metadata.data$Plate), ]
 
 missing.idx <- which(is.na(layout.metadata.data$Plate))
@@ -51,7 +51,6 @@ if(connected == FALSE){
 }
 
 # Return number of experiments, preprocessed wells and tracking tables, sanity check before proceeding
-
 
 cat("Counts of wells and tables:\n")
 print(paste0("The screen contains ", dim(layout.metadata.data)[1], " registered wells.")) 
@@ -242,7 +241,7 @@ larvae.summary.list <- foreach(w = 1:dim(layout.metadata.data)[1],  .packages = 
   ##### Is there lethality data? ####
   
   
-  if(lethality.data.path != FALSE){
+  if(lethality.data.bool != FALSE){
     
     #Add lethality data
     

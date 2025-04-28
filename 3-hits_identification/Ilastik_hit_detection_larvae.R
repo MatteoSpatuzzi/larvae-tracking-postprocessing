@@ -35,6 +35,7 @@ tr.feature.names <- c("displacement",
 # Read trajectory data file
 
 larva.data <- read.csv(data.file, sep = "\t")
+larva.data <- larva.data %>% filter(!is.na(dist.travelled))
 tr.feature.names.trim <- colnames(feature_correlation_trim(larva.data[,tr.feature.names], cor_limit = corr.thresh))
 
 # Remove rows with missing data

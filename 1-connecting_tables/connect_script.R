@@ -1,8 +1,8 @@
 library(stringr)
 library(readr)
 library(dplyr)
-source("./stitching_function.R")
-source("../utility_functions/command_pipeline.R")
+source("1-connecting_tables/stitching_function.R")
+source("utility_functions/command_pipeline.R")
 
 # Parse optional arguments with defaults
 
