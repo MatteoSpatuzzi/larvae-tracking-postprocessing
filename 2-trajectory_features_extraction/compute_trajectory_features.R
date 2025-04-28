@@ -5,8 +5,10 @@ library(stringr)
 library(geometry)
 library(proxy)
 library(doParallel)
+library(this.path)
 
-source("utility_functions/command_pipeline.R")
+script_dir <- this.dir()
+source(file.path(script_dir, "../utility_functions/command_pipeline.R"))
 
 # Parse optional arguments with defaults
 

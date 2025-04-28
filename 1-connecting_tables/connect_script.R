@@ -1,8 +1,11 @@
 library(stringr)
 library(readr)
 library(dplyr)
-source("1-connecting_tables/stitching_function.R")
-source("utility_functions/command_pipeline.R")
+library(this.path)
+
+script_dir <- this.dir()
+source(file.path(script_dir,"stitching_function.R"))
+source(file.path(script_dir, "../utility_functions/command_pipeline.R"))
 
 # Parse optional arguments with defaults
 

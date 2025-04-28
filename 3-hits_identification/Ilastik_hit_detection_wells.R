@@ -1,7 +1,11 @@
 library(dplyr)
+library(MASS)
+library(this.path)
 
-source("../utility_functions/command_pipeline.R")
-source("../utility_functions/hit_identification.R")
+script_dir <- this.dir()
+
+source(file.path(script_dir, "../utility_functions/command_pipeline.R"))
+source(file.path(script_dir, "../utility_functions/hit_identification.R"))
 
 data.file <- get_arg_value("--input_file", FALSE)
 data.out.dir <- get_arg_value("--output_dir", ".") # the output file is set in the current directory unless specified otherwise 
@@ -33,31 +37,28 @@ tr.feature.names <- c("displacement",
 
 # Read trajectory data file
 
-larva.data <- read.csv(data.file, sep = "\t")
-larva.data <- larva.data %>% filter(!is.na(dist.travelled))
+larva.data <- read.csv(data.file, sep = ",")
+larva.data <- larva.data %>% filter(!is.na(dist.travelled) & !is.na(straightness))
 
 # Remove highly correlating features
 
 tr.feature.names.trim <- colnames(feature_correlation_trim(larva.data[,tr.feature.names], cor_limit = corr.thresh))
 
-# Remove rows with missing data
-idx.to.keep <- which(!is.na(larva.data$wandering))
-
 # Compare treatments to the distribution of all controls
 # Features correlations are sufficiently low across the whole screen to make
 # the covariance matrix non-singular.
-ctrl.larva.data <- larva.data[idx.to.keep,]
-ctrl.larva.data <- ctrl.larva.data[ctrl.larva.data$concentration == 0,]
+
+ctrl.larva.data <- larva.data[larva.data$concentration == 0,]
 # Use robust estimators for control distribution
 rob.est <- cov.mcd(ctrl.larva.data[,tr.feature.names.trim])
 ctrl.mean <- rob.est$center
 ctrl.cov <- rob.est$cov
-D <- mahalanobis(larva.data[idx.to.keep,tr.feature.names.trim], ctrl.mean, ctrl.cov)
-D_control <- mahalanobis(ctrl.larva.data[idx.to.keep,tr.feature.names.trim], ctrl.mean, ctrl.cov)
+D <- mahalanobis(larva.data[,tr.feature.names.trim], ctrl.mean, ctrl.cov)
+D_control <- mahalanobis(ctrl.larva.data[,tr.feature.names.trim], ctrl.mean, ctrl.cov)
 mhnb_thr <- quantile(D_control, 0.9, na.rm = TRUE)
 
 larva.data$outlier <- FALSE
-larva.data[idx.to.keep,][which(D >= mhnb_thr),]$outlier <- TRUE
+larva.data[which(D >= mhnb_thr),]$outlier <- TRUE
 larva.data$WellID <- paste(larva.data$Plate, larva.data$Well, sep = "")
 
 larva.data.test.summary <- larva.data %>%
@@ -77,8 +78,8 @@ larva.data.test.summary <- larva.data %>%
     temperature = first(temperature),
     concentration = first(concentration),
     drug_class = first(drug_class),
-    compound.UMAP1 = first(compound.UMAP1),
-    compound.UMAP2 = first(compound.UMAP2),
+    UMAP.1_coord = first(UMAP.1_coord),
+    UMAP.2_coord = first(UMAP.2_coord),
     .groups = 'drop'
   ) %>% as.data.frame(.)
 
@@ -96,6 +97,6 @@ larva.data.test.replicates <-
 # write files for each well and replicate summary, update input file with "hit" information
 
 write.csv(larva.data, data.file)
-write.csv(larva.data.test.summary, paste0("../data/data", data.version, "wells_hits.csv"))
-write.csv(larva.data.test.replicates, paste0("../data/data", data.version, "replicates.csv"))
+write.csv(larva.data.test.summary, paste0(data.out.dir,"/ilastik_trajectory", data.version, "wells_hits.csv"))
+write.csv(larva.data.test.replicates, paste0(data.out.dir,"/ilastik_trajectory", data.version, "well_replicates.csv"))
 
