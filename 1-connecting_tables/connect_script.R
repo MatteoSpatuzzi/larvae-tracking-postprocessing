@@ -13,17 +13,10 @@ frame_dist <- get_arg_value("--frame_dist", 2)  %>% as.numeric(.)
 dist <- get_arg_value("--dist", 50)  %>% as.numeric(.)
 discard_thr <- get_arg_value("--discard_thr", 25) %>% as.numeric(.)
 
-if(frame_dist%%1 != 0){
-  stop("Error: frame_dist must be an integer")
-}
-
-if(start_thresh%%1 != 0){
-  stop("Error: start_thresh must be an integer")
-}
-
-if(discard_thr < 0 | start_thresh < 0| frame_dist < 0| dist < 0){
-  stop("Error: discard_thr, start_thresh, frame_dist and dist must be positive.")
-}
+if(!dir.exists(screen.dir)) stop("Error: --screen_dir must be an valid directory")
+if(frame_dist%%1 != 0) stop("Error: --frame_dist must be an integer")
+if(start_thresh%%1 != 0) stop("Error: --start_thresh must be an integer")
+if(discard_thr < 0 | start_thresh < 0| frame_dist < 0| dist < 0) stop("Error: --discard_thr, --start_thresh, --frame_dist and --dist must all be positive.")
 
 # Print parsed arguments (for debugging or confirmation)
 cat("Arguments parsed:\n")

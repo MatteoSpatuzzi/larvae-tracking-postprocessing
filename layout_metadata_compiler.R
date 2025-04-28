@@ -45,10 +45,10 @@ plat.well.dat <- do.call(rbind, plat.well.list) %>% as.data.frame()
 plat.well.dat$Concentration <- 0
 plat.well.dat$Temperature <- 25
 plat.well.dat$Species <- "Drosophila melanogaster"
-plat.well.dat$Strain <- NA
+plat.well.dat$Strain <- NA"w1118"
 plat.well.dat$QC <- NA
-plat.well.dat$Pesticide_Id <- ""
-plat.well.dat$EMBL.CBCF.Id <- ""
+plat.well.dat$Pesticide_Id <- NA
+plat.well.dat$EMBL.CBCF.Id <- NA
 
 rownames(plat.well.dat) <- seq(from = 1, to = dim(plat.well.dat)[1])
 

@@ -1,27 +1,20 @@
-# Agrotoxin project
+# Larvae-Tracking project
 
-This repository contains code for processing the pesticides screen data described in:  
-Gandara L, Jacoby R, Laurent F, Spatuzzi M, Vlachopoulos N, Borst N, Ekmen G, Potel C, Garrido-Rodriguez M,  Böhmert AL, Misunou N, Bartmanski BJ, Li XC, Kutra D, Hériché J-K, Tischer C, Zimmermann-Kogadeeva M, Ingham V, Savitski M, Masson J-B, Zimmermann M, Crocker J,. **Pervasive sublethal effects of agrochemicals on insects at environmentally relevant concentrations**. Science 386, 446-453 (2024). [DOI:10.1126/science.ado0251](https://doi.org/10.1126/science.ado0251) (early version on [bioRxiv](https://www.biorxiv.org/content/10.1101/2024.01.12.575373v1)).
-
-You can browse the data at https://agrotoxin.embl.de
+This repository contains code for post-processing the screen data described the [larvae-behavioural-screen Data Management Plan](https://git.embl.de/spatuzzi/larvae-behavioural-screen-dmp). It is complementary to the Preprocessing and Analysis steps in the [larvae-tracking-classification project](https://git.embl.de/grp-cba/larvae-tracking-classification) which runs the analysis on the primary data (.avi Video files).
 
 
 ## Overview
 
 The overall workflow comprises several components:
-1. Extracting and classifying larval body movements with LarvaTagger. This pipeline has its own repository: https://gitlab.com/larvataggerpipelines/pesticides
-2. [Reformatting LarvaTagger output](0-LarvaTagger_data_reformatting) for subsequent use (e.g. exploratory analysis and hits identification).
-3. [Tracking larvae](1-tracking) with ilastik
-4. [Extracting features from larvae trajectories](2-trajectory_features_extraction)
-5. [Identifying compounds significantly affecting larval behavior](3-hits_identification)
+1. [Compensation for the flickering larvae problem in the Ilastik classifier](1-connecting_tables)(Optional)
+2. [Computing trajectory features](2-trajectory_features_extraction) from tracking tables for subsequent hit identification.
+3. [Hit identification](3-hits_identification) whether by comparing averaged well behaviour or individual larvae behaviour.
 
-The data directory contains metadata files (e.g. screen layout, information on compounds used) and additional data (e.g. lethality information).  
-All scripts are meant to be run from their respective directory.  
+The script [layout_metadata_compiler.R] is a special script to run to quickly generate a layout_metadata.csv file in case one was not already present. The generated file is mostly empty but contains one row for each video with plate and well name already annotated.
 
 ## Requirements
 
-* A compute cluster with the Lmod environment module system and the Slurm job scheduler
-* Nextflow, Singularity/Apptainer, Java, Python, R and RStudio
+R and RStudio version > 4.4
 
 ## Running the code
 
@@ -29,21 +22,12 @@ See README file in each subdirectory.
 
 ## Data organisation
 
-Data has been deposited in the BioImage Archive under accession number [S-BIAD970](https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD970).
+The scripts expect the data to be organised according to the [Data Management Plan](https://git.embl.de/spatuzzi/larvae-behavioural-screen-dmp).
 
-### Primary data
-The original data consists of 70 TB of video files in uncompressed DIB format in an avi container. They are under a `Videos` directory:  
-`Videos/A00<XX>DF0000<YY>/<WellCoordinates>_<datetime>.avi`  
+Output of the preprocessing.nf and ilastik.nf workflows should be under a `Preprocessing` and `Analysis` directory respectively with one subdirectory for each plate eventually containing the following files:
 
-where 
+### Preprocessing Data
 
-- XX indicate replicates
-- YY is code for the plate
-- WellCoordinates: position of the well in the plate with rows identified by letters and columns by numbers, e.g. C3
-- datetime: file creation time stamp as YYYY-MM-DD-hhmmss-0000
-
-### Analysis data
-Output of the preprocessing and tracking workflows is under an `analysis` directory with one subdirectory for each plate eventually containing the following files:
 1. output of preprocessing steps:  
     - `*--mov.tif`: movie of same length and shape as the input, but with inverted grayscale and with signal outside the well removed
     - `*--well.txt`: text file containing the well center coordinates and the well width
@@ -52,6 +36,9 @@ Output of the preprocessing and tracking workflows is under an `analysis` direct
     - `*--raw.tif`
     - `*--sum.tif`
     - `*--well.tif`
+
+  ### Analysis Data
+
  2. output of ilastik tracking:
     - `*--pc.h5`: pixel classification result in hdf5 - needed as an input for tracking.
   In order to load this file for examination with Fiji, use the [ilastik Fiji plugin](https://www.ilastik.org/documentation/fiji_export/plugin).
@@ -61,20 +48,12 @@ Output of the preprocessing and tracking workflows is under an `analysis` direct
     - `*--tracking-flat.png`: "flattened" tracking result.
     - `*--tracking.gif`: Movie of tracking result as gif.
 
-The total volume of this data is 4.2 TB.
+#### File naming scheme
 
-#### File versioning scheme
-Each file name **must include version information** in the form --W-X-Y-- where 
-- W - Preprocessing version
-- X - Training version
-- Y - Ilastik batch output
+Each well file should follow the scheme: Plate--Well--version--descriptor to be read correctly.
 
-Note: These are added sequentially at each step, i.e. a file output by the preprocessing step has only W, a file output by the ilastik workflow has W-X-Y.
-
+See more in the [Data Management Plan](https://git.embl.de/spatuzzi/larvae-behavioural-screen-dmp).
 
 ## Authors
-
-Dominik Kutra  
-Christian Tischer  
+ 
 Matteo Spatuzzi  
-Jean-Karim H&eacute;rich&eacute;  
