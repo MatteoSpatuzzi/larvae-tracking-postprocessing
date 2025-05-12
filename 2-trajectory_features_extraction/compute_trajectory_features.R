@@ -84,7 +84,6 @@ while(!(response %in% c("yes", "no", "n", "y"))){
 
 cat("Proceeding with the script...\n")
 
-
 # Set up parallel computing
 
 ncpu <- 16
@@ -296,9 +295,10 @@ columns_to_average <- c("displacement", "dist.travelled", "speed", "straightness
 
 well.summary.df <- larvae.summary.df %>%
   group_by(lineage.well) %>%
-  summarise(across(all_of(columns_to_average), mean, .names = "{.col}"),
+  summarise(across(all_of(columns_to_average), ~ mean(.x, na.rm = TRUE), .names = "{.col}"),
             across(-c(all_of(columns_to_average)), first)) %>%
-  ungroup() %>% select(., -lineage.well)
+  ungroup() %>% 
+  select(., -lineage.well)
 
 larvae.summary.df <- larvae.summary.df %>% select(., -lineage.well)
 

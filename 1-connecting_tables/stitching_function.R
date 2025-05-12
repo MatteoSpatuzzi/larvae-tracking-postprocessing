@@ -110,7 +110,15 @@ stitch_tracking_table <- function(x, start_thresh = 10, frame_dist = 2, dist = 5
   
   tracking_table_filtered <- x %>% filter(., lineageId %in% summary_dat_merge$lineageId)
   tracking_table_merged <- merge.data.frame(tracking_table_filtered, summary_dat_merge, by.x = "lineageId", by.y = "lineageId") # merge with table
-  tracking_table_merged <- tracking_table_merged %>% select(., starts_with("frame"), contains("lineage"), everything())  %>% arrange(., frame)
+  tracking_table_merged <- tracking_table_merged %>% dplyr::select(., starts_with("frame"), contains("lineage"), everything())  %>% arrange(., frame)
+  
+  cat("Old lineage count: ")
+  cat(length(unique(tracking_table_merged$lineageId)))
+  cat("\n")
+  cat("New lineage count: ")
+  cat(length(unique(tracking_table_merged$parent_lineage)))
+  cat("\n")
+  cat("Saved in new column: 'parent_lineage'")
   
   return(tracking_table_merged)
 
