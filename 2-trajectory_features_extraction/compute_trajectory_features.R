@@ -103,7 +103,7 @@ larvae.summary.list <- foreach(w = 1:dim(layout.metadata.data)[1],  .packages = 
   well <- experiment$Well
   concentration <- experiment$Concentration
   temperature <- experiment$Temperature
-  drug <- experiment$Pesticide_Id
+  drug <- experiment$Drug
   
   print("Plate:")
   print(plate)
